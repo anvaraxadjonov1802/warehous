@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Investirlar — Dbroat Admin{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fa-solid fa-hand-holding-dollar"></i> Investirlar</h2>
+    <button class="btn btn-add" data-bs-toggle="modal" data-bs-target="#investorModal">
+      <i class="fa-solid fa-plus"></i> Yangi investor
+    </button>
+  </div>
+
+  <div class="total-box">
+    <h3>💰 245 000 000 so‘m</h3>
+    <p>Umumiy sarmoya summasi</p>
+  </div>
+
+  <div class="mb-3">
+    <input type="text" id="searchInput" class="form-control" placeholder="🔍 Investor nomi yoki summa bo‘yicha qidirish...">
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header">
+      <h5><i class="fa-solid fa-chart-line"></i> Investorlar ro‘yxati</h5>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Investor</th>
+            <th>Sarmoya (so‘m)</th>
+            <th>Foyda foizi</th>
+            <th>Umumiy qiymat</th>
+            <th>Status</th>
+            <th>Qo‘shilgan sana</th>
+            <th>Amal</th>
+          </tr>
+        </thead>
+        <tbody id="investorTable">
+          <tr>
+            <td>1</td>
+            <td>Azizbek Rahimov</td>
+            <td>120 000 000</td>
+            <td>15%</td>
+            <td>138 000 000</td>
+            <td><span class="badge badge-active">Faol</span></td>
+            <td>2025-09-05</td>
+            <td>
+              <button class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Shahzoda Mamatova</td>
+            <td>80 000 000</td>
+            <td>10%</td>
+            <td>88 000 000</td>
+            <td><span class="badge badge-active">Faol</span></td>
+            <td>2025-08-20</td>
+            <td>
+              <button class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Jamshid Xolmatov</td>
+            <td>45 000 000</td>
+            <td>—</td>
+            <td>45 000 000</td>
+            <td><span class="badge badge-inactive">To‘xtatilgan</span></td>
+            <td>2025-07-11</td>
+            <td>
+              <button class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: yangi investor -->
+<div class="modal fade" id="investorModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-user-plus"></i> Yangi investor qo‘shish</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="investorForm">
+          <div class="mb-3">
+            <label class="form-label">Investor ismi</label>
+            <input type="text" class="form-control" placeholder="Masalan: Azizbek Rahimov" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Sarmoya summasi (so‘m)</label>
+            <input type="number" class="form-control" placeholder="Masalan: 50000000" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Foyda foizi (%)</label>
+            <input type="number" class="form-control" placeholder="Masalan: 10" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select class="form-select">
+              <option>Faol</option>
+              <option>To‘xtatilgan</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Saqlash</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const searchInput = document.getElementById("searchInput");
+  const investorTable = document.getElementById("investorTable");
+
+  searchInput.addEventListener("keyup", function () {
+    const filter = this.value.toLowerCase();
+    const rows = investorTable.getElementsByTagName("tr");
+    for (let i = 0; i < rows.length; i++) {
+      const text = rows[i].textContent.toLowerCase();
+      rows[i].style.display = text.includes(filter) ? "" : "none";
+    }
+  });
+</script>
+
+<style>
+.card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+.card-header {
+  background: linear-gradient(90deg, #4caf50, #81c784);
+  color: white;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+.btn-add {
+  background: linear-gradient(90deg, #43a047, #66bb6a);
+  color: white;
+  border-radius: 10px;
+}
+.btn-add:hover { background: linear-gradient(90deg, #2e7d32, #4caf50); }
+.badge-active {
+  background: #a5d6a7;
+  color: #1b5e20;
+  border-radius: 6px;
+}
+.badge-inactive {
+  background: #ffcdd2;
+  color: #b71c1c;
+  border-radius: 6px;
+}
+.total-box {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+.total-box h3 { color: #2e7d32; font-weight: 700; }
+.total-box p { color: #666; font-size: 14px; }
+.table thead {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+.table tbody tr:hover { background-color: #f1f8e9; }
+</style>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "inventory/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'inventory/dashboard.css' %}">
+{% endblock %}
+
+
+
+
+{% block content %}
+{#    {% include "inventory/sections/"|add:active_page|add:".html" %}#}
+{% endblock %}
+
+  <!-- JS -->
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+{% endblock %}
+

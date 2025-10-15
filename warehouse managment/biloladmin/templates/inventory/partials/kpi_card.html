@@ -1,0 +1,10 @@
+<div class="card-spot d-flex justify-content-between align-items-center">
+  <div>
+    <div class="stat-title">{{ title }}</div>
+    <div class="stat-value">{{ value }}{% if unit %} {{ unit }}{% endif %}</div>
+    <div style="color:var(--muted); font-size:12px;">{{ note }}</div>
+  </div>
+  <div class="kpi-icon" style="background: {{ gradient }};">
+    <i class="fa-solid {{ icon }}"></i>
+  </div>
+</div>
