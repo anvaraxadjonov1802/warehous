@@ -1,0 +1,120 @@
+{% extends 'templates/inventory/kpi_card.html' %}
+{% block title %}Firmalar — Dbroat Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-3">
+
+  <!-- Sahifa sarlavhasi -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-success fw-semibold"><i class="fa-solid fa-building"></i> Firmalar</h2>
+    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#firmaModal">
+      <i class="fa-solid fa-plus"></i> Yangi firma
+    </button>
+  </div>
+
+  <!-- Qidiruv -->
+  <div class="mb-3">
+    <input type="text" id="searchFirma" class="form-control shadow-sm" placeholder="🔍 Firma nomi yoki telefon raqami bo‘yicha qidirish...">
+  </div>
+
+  <!-- Jadval -->
+  <div class="card border-0 shadow-sm">
+    <div class="card-body">
+      <table class="table align-middle table-hover">
+        <thead class="table-success">
+          <tr>
+            <th>#</th>
+            <th>Firma nomi</th>
+            <th>Manzil</th>
+            <th>Telefon</th>
+            <th>Qo‘shilgan sana</th>
+            <th>Amal</th>
+          </tr>
+        </thead>
+        <tbody id="firmaTable">
+          <tr>
+            <td>1</td>
+            <td>Atlas Elektronika</td>
+            <td>Toshkent, Yunusobod</td>
+            <td>+998 90 123 45 67</td>
+            <td>2025-09-14</td>
+            <td>
+              <button class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Mega Import</td>
+            <td>Samarqand, Registon</td>
+            <td>+998 97 222 33 44</td>
+            <td>2025-09-10</td>
+            <td>
+              <button class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Yangi firma qo‘shish -->
+<div class="modal fade" id="firmaModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title"><i class="fa-solid fa-building-circle-check"></i> Yangi firma qo‘shish</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Firma nomi</label>
+            <input type="text" class="form-control" placeholder="Masalan: Atlas Elektronika" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Manzil</label>
+            <input type="text" class="form-control" placeholder="Toshkent, Chilonzor" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Telefon raqami</label>
+            <input type="text" class="form-control" placeholder="+998 90 123 45 67" required>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Saqlash</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stil -->
+<style>
+body {
+  background-color: #f3f6f8;
+  font-family: "Poppins", sans-serif;
+  color: #111827;
+}
+.table thead { background: #e8f5e9; }
+.table tbody tr:hover { background: #f1f8e9; }
+.modal-header { border-top-left-radius: 10px; border-top-right-radius: 10px; }
+.btn-success { background: linear-gradient(90deg, #3cb371, #66bb6a); border: none; }
+.btn-success:hover { background: linear-gradient(90deg, #2e7d32, #4caf50); }
+</style>
+
+<!-- JS qidiruv -->
+<script>
+const searchInput = document.getElementById("searchFirma");
+const tableBody = document.getElementById("firmaTable");
+
+searchInput.addEventListener("keyup", () => {
+  const filter = searchInput.value.toLowerCase();
+  const rows = tableBody.getElementsByTagName("tr");
+  for (let row of rows) {
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(filter) ? "" : "none";
+  }
+});
+</script>
+{% endblock %}

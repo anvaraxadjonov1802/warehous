@@ -1,0 +1,107 @@
+<!-- templates/products.html -->
+{% extends 'base.html' %}
+{% block title %}Mahsulotlar — Dbroat{% endblock %}
+
+{% block content %}
+<div class="container mt-2">
+  <div class="page-header d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="fa-solid fa-boxes-stacked"></i> Mahsulotlar</h2>
+    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#productModal">
+      <i class="fa-solid fa-plus"></i> Yangi mahsulot
+    </button>
+  </div>
+
+  <input type="text" id="searchInput" class="form-control mb-3" placeholder="🔍 Mahsulot nomi yoki firma bo‘yicha qidirish...">
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Mahsulot nomi</th>
+            <th>Firma</th>
+            <th>Xarid narxi</th>
+            <th>Sotish narxi</th>
+            <th>Miqdor</th>
+            <th>Sana</th>
+            <th>Amal</th>
+          </tr>
+        </thead>
+        <tbody id="productTable">
+          {% for product in products %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.supplier }}</td>
+            <td>{{ product.purchase_price|floatformat:0 }} so‘m</td>
+            <td>{{ product.sale_price|floatformat:0 }} so‘m</td>
+            <td>{{ product.quantity }}</td>
+            <td>{{ product.date_added }}</td>
+            <td>
+              <button class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title"><i class="fa-solid fa-box"></i> Yangi mahsulot</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form method="post" action="{% url 'add_product' %}">
+        {% csrf_token %}
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Mahsulot nomi</label>
+            <input type="text" name="name" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Firma</label>
+            <input type="text" name="supplier" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Xarid narxi</label>
+            <input type="number" name="purchase_price" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Sotish narxi</label>
+            <input type="number" name="sale_price" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Miqdor</label>
+            <input type="number" name="quantity" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+          <button class="btn btn-success">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const searchInput = document.getElementById("searchInput");
+  const rows = document.querySelectorAll("#productTable tr");
+
+  searchInput.addEventListener("keyup", function () {
+    const filter = this.value.toLowerCase();
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      row.style.display = text.includes(filter) ? "" : "none";
+    });
+  });
+</script>
+{% endblock %}

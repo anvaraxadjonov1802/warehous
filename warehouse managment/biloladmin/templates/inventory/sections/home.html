@@ -1,0 +1,150 @@
+{% load static %}
+
+<div class="topbar">
+  <div>
+    <h2 class="mb-0">Bosh sahifa</h2>
+    <div style="color:var(--muted);font-size:13px">Xush kelibsiz, admin — tizim ko‘rsatkichlari</div>
+  </div>
+
+  <div class="d-flex align-items-center gap-3">
+    <div style="text-align:right">
+      <div style="font-size:12px;color:var(--muted)">Bugun</div>
+      <div style="font-weight:700">{{ today_date }}</div>
+    </div>
+    <div class="dropdown">
+      <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">Admin</button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item" href="#">Profil</a></li>
+        <li><a class="dropdown-item" href="#">Chiqish</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- KPIs -->
+<div class="row g-3 fade-up">
+  <div class="col-md-3">
+    {% include "inventory/partials/kpi_card.html" with title="Jami foyda" value=total_profit unit="so'm" note="Oxirgi 30 kun" icon="fa-chart-line" gradient="linear-gradient(135deg,#06b6d4,#3b82f6)" %}
+  </div>
+  <div class="col-md-3">
+    {% include "inventory/partials/kpi_card.html" with title="Sotilgan mahsulotlar" value=sold_count note="Umumiy" icon="fa-box-open" gradient="linear-gradient(135deg,#f97316,#f43f5e)" %}
+  </div>
+  <div class="col-md-3">
+    {% include "inventory/partials/kpi_card.html" with title="Jami qarz" value=total_debt unit="so'm" note="To'lanishi kerak" icon="fa-hand-holding-dollar" gradient="linear-gradient(135deg,#f59e0b,#ef4444)" %}
+  </div>
+  <div class="col-md-3">
+    {% include "inventory/partials/kpi_card.html" with title="Investirlar" value=total_invest unit="so'm" note="Faol investitsiyalar" icon="fa-piggy-bank" gradient="linear-gradient(135deg,#7c3aed,#4f46e5)" %}
+  </div>
+</div>
+
+<!-- Charts + Recent -->
+<div class="row g-3 mt-3">
+  <div class="col-lg-7">
+    <div class="card-spot">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="mb-0">Savdo grafigi (oxirgi 30 kun)</h5>
+        <small style="color:var(--muted)">Yangilangan: {{ last_update }}</small>
+      </div>
+      <canvas id="salesChart" style="height: 140px;"></canvas>
+    </div>
+
+    <div class="card-spot mt-3">
+      <h5 class="mb-2">Oxirgi 5 ta tranzaksiya</h5>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Mijoz</th>
+              <th>Mahsulot</th>
+              <th>Miqdor</th>
+              <th>Jami</th>
+              <th>Sana</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for tx in recent_transactions %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ tx.customer_name }}</td>
+              <td>{{ tx.product.name }}</td>
+              <td>{{ tx.quantity }}</td>
+              <td>{{ tx.price|floatformat:2 }}</td>
+              <td>{{ tx.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="text-center text-muted">Tranzaksiya topilmadi</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card-spot">
+      <h5>Top 10 qarzdorlar</h5>
+      <div class="list-group list-group-flush mt-2">
+        {% for c in top_debtors %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <div style="font-weight:700">{{ c.customer_name }}</div>
+            <div style="font-size:13px;color:var(--muted)">Mahsulot: {{ c.product.name }}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:800">{{ c.remaining_amount }} so'm</div>
+            <div style="font-size:12px;color:var(--muted)">Oxirgi to'lov: {{ c.last_payment_date }}</div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="list-group-item text-center text-muted">Qarzdorlar yo'q</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card-spot mt-3">
+      <h5>Tez amallar</h5>
+      <div class="d-grid gap-2 quick-actions mt-2">
+        <a href="#" class="btn btn-primary">Yangi mahsulot qo'shish</a>
+        <a href="#" class="btn btn-outline-success">Yangi tranzaksiya (sotuv)</a>
+        <a href="#" class="btn btn-outline-warning">Mijoz to'lovi qo'shish</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © {{ current_year }} Dbroat. Barcha huquqlar himoyalangan.
+</footer>
+
+<!-- Chart Script -->
+<script>
+  const labels = {{ chart_labels|safe|default:"[]" }};
+  const data = {{ chart_data|safe|default:"[]" }};
+  const ctx = document.getElementById('salesChart');
+
+  if (ctx && window.Chart) {
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Sotuvlar',
+          data: data,
+          tension: 0.35,
+          fill: true,
+          backgroundColor: 'rgba(79,70,229,0.08)',
+          borderColor: '#4f46e5',
+          pointRadius: 3,
+          pointBackgroundColor: '#4f46e5'
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        responsive: true,
+        scales: { y: { beginAtZero: true } },
+        interaction: { intersect: false, mode: 'index' }
+      }
+    });
+  }
+</script>

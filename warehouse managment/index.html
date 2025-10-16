@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dbroat — Admin Panel (Chiroyli dizayn)</title>
+
+  <!-- CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root{
+      --sidebar-width: 280px;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --muted: #8c98a8;
+      --accent: linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);
+      --accent-solid: #4f46e5;
+      --soft-border: rgba(16,24,40,0.06);
+      --glass: rgba(255,255,255,0.7);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial}
+    a{text-decoration:none}
+
+    /* sidebar */
+    .sidebar{
+      width:var(--sidebar-width);
+      height:100vh;
+      position:fixed;left:0;top:0;padding:22px;overflow:auto;
+      background:radial-gradient(1200px 400px at 10% 10%, rgba(79,70,229,0.12), transparent),
+                 linear-gradient(180deg,#0f172a 0%, #111827 100%);
+      color:#e6eefb;backdrop-filter: blur(6px);
+      border-right:1px solid rgba(255,255,255,0.02)
+    }
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .brand .logo{width:48px;height:48px;border-radius:10px;background:var(--accent-solid);display:flex;align-items:center;justify-content:center;font-weight:800;color:white}
+    .brand h3{margin:0;font-size:18px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .nav-item a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px;color:#cfe6ff;margin-bottom:6px}
+    .nav-item a i{width:20px;text-align:center}
+    .nav-item a:hover{background:rgba(255,255,255,0.03);transform:translateX(4px)}
+    .nav-item a.active{background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));box-shadow:0 6px 20px rgba(31,41,55,0.15)}
+
+    .sidebar .small-muted{color:var(--muted);font-size:12px;margin-top:12px}
+
+    /* main */
+    .main{margin-left:var(--sidebar-width);padding:28px;min-height:100vh}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+
+    .card-spot{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(18,24,36,0.06);border:1px solid var(--soft-border)}
+
+    .stat-title{font-size:13px;color:var(--muted)}
+    .stat-value{font-size:22px;font-weight:800}
+
+    /* nicer badges */
+    .kpi-icon{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:white}
+
+    /* tables */
+    .table thead th{border-bottom:0;color:#536178;font-weight:600;font-size:13px}
+    .table tbody tr{background:transparent}
+
+    /* quick actions */
+    .quick-actions .btn{border-radius:10px}
+
+    /* footer */
+    footer{color:var(--muted);font-size:13px;margin-top:28px}
+
+    /* responsive */
+    @media (max-width: 900px){
+      .sidebar{position:relative;width:100%;height:auto}
+      .main{margin-left:0;padding:18px}
+    }
+
+    /* subtle animations */
+    .fade-up{transform:translateY(8px);opacity:0;animation:fadeUp 0.6s ease forwards}
+    @keyframes fadeUp{to{transform:none;opacity:1}}
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">DB</div>
+      <div>
+        <h3>Dbroat</h3>
+        <p>Admin panel — boshqaruv</p>
+      </div>
+    </div>
+
+
+    <nav class="nav flex-column mb-3">
+        <div class="nav-item"><a href="#" class="active" data-target="dashboard"><i class="fa-solid fa-home"></i> Bosh sahifa</a></div>
+        <div class="nav-item"><a href="#" data-target="firms"><i class="fa-solid fa-building"></i> Firmalar</a></div>
+        <div class="nav-item"><a href="#" data-target="credits"><i class="fa-solid fa-hand-holding-dollar"></i> Mijoz nasiyalari</a></div>
+        <div class="nav-item"><a href="#" data-target="products"><i class="fa-solid fa-boxes-stacked"></i> Produktlar</a></div>
+        <div class="nav-item"><a href="#" data-target="invests"><i class="fa-solid fa-sack-dollar"></i> Investirlar</a></div>
+      </nav>
+  
+      <div class="small-muted">Boshqaruv</div>
+      <div class="nav-item"><a href="#" data-target="settings"><i class="fa-solid fa-gear"></i> Sozlamalar</a></div>
+      <div class="nav-item"><a href="#" data-target="users"><i class="fa-solid fa-user"></i> Foydalanuvchilar</a></div>
+  
+      <div style="position:absolute;left:22px;bottom:22px;color:var(--muted);font-size:13px">© {{ current_year }} Dbroat</div>
+    </aside>
+  
+    <!-- MAIN -->
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2 style="margin:0">Bosh sahifa</h2>
+          <div style="color:var(--muted);font-size:13px">Xush kelibsiz, admin — tizim tezkor ko‘rsatkichlari</div>
+        </div>
+  
+        <div class="d-flex align-items-center gap-3">
+          <div style="text-align:right">
+            <div style="font-size:12px;color:var(--muted)">Bugun</div>
+            <div style="font-weight:700">{{ today_date }}</div>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">Admin</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">Profil</a></li>
+              <li><a class="dropdown-item" href="#">Chiqish</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+  
+      <!-- KPIs -->
+      <div class="row g-3 fade-up">
+        <div class="col-md-3">
+          <div class="card-spot">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="stat-title">Jami foyda</div>
+                <div class="stat-value">{{ total_profit }} so'm</div>
+                <div style="font-size:12px;color:var(--muted)">Oxirgi 30 kun</div>
+              </div>
+              <div class="kpi-icon" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)"><i class="fa-solid fa-chart-line fa-lg"></i></div>
+            </div>
+          </div>
+        </div>
+  
+        <div class="col-md-3">
+          <div class="card-spot">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="stat-title">Sotilgan mahsulotlar</div>
+                <div class="stat-value">{{ sold_count }}</div>
+                <div style="font-size:12px;color:var(--muted)">Umumiy</div>
+              </div>
+              <div class="kpi-icon" style="background:linear-gradient(135deg,#f97316,#f43f5e)"><i class="fa-solid fa-box-open fa-lg"></i></div>
+            </div>
+          </div>
+        </div>
+  
+        <div class="col-md-3">
+          <div class="card-spot">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="stat-title">Jami qarz</div>
+                <div class="stat-value">{{ total_debt }} so'm</div>
+                <div style="font-size:12px;color:var(--muted)">To'lanishi kerak</div>
+              </div>
+              <div class="kpi-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><i class="fa-solid fa-hand-holding-dollar fa-lg"></i></div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="col-md-3">
+            <div class="card-spot">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="stat-title">Investirlar</div>
+                  <div class="stat-value">{{ total_invest }} so'm</div>
+                  <div style="font-size:12px;color:var(--muted)">Faol investitsiyalar</div>
+                </div>
+                <div class="kpi-icon" style="background:linear-gradient(135deg,#7c3aed,#4f46e5)"><i class="fa-solid fa-piggy-bank fa-lg"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+    
+        <!-- Charts + Recent -->
+        <div class="row g-3 mt-3">
+          <div class="col-lg-7">
+            <div class="card-spot">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 style="margin:0">Savdo grafigi (oxirgi 30 kun)</h5>
+                <small style="color:var(--muted)">Yangilangan: {{ last_update }}</small>
+              </div>
+              <canvas id="salesChart" height="140"></canvas>
+            </div>
+    
+            <div class="card-spot mt-3">
+              <h5 style="margin-bottom:12px">Oxirgi 5 ta tranzaksiya</h5>
+              <div class="table-responsive">
+                <table class="table align-middle">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Mijoz</th>
+                      <th>Mahsulot</th>
+                      <th>Miqdor</th>
+                      <th>Jami</th>
+                      <th>Sana</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for tx in recent_transactions %}
+                    <tr>
+                      <td>{{ forloop.counter }}</td>
+                      <td>{{ tx.customer_name }}</td>
+                      <td>{{ tx.product.name }}</td>
+                      <td>{{ tx.quantity }}</td>
+                      <td>{{ tx.price|floatformat:2 }}</td>
+                      <td>{{ tx.created_at|date:"Y-m-d H:i" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="6" class="text-center text-muted">Tranzaksiya topilmadi</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+    
+          <div class="col-lg-5">
+            <div class="card-spot">
+              <h5>Top 10 qarzdorlar</h5>
+              <div class="list-group list-group-flush mt-2">
+                {% for c in top_debtors %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <div style="font-weight:700">{{ c.customer_name }}</div>
+                    <div style="font-size:13px;color:var(--muted)">Mahsulot: {{ c.product.name }}</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div style="font-weight:800">{{ c.remaining_amount }} so'm</div>
+                    <div style="font-size:12px;color:var(--muted)">Oxirgi to'lov: {{ c.last_payment_date }}</div>
+                  </div>
+                </div>
+                {% empty %}
+                <div class="list-group-item text-center text-muted">Qarzdorlar yo'q</div>
+                {% endfor %}
+              </div>
+            </div>
+    
+            <div class="card-spot mt-3">
+              <h5>Tez amallar</h5>
+              <div class="d-grid gap-2 quick-actions mt-2">
+                <a href="#" class="btn btn-primary">Yangi mahsulot qo'shish</a>
+                <a href="#" class="btn btn-outline-success">Yangi tranzaksiya (sotuv)</a>
+                <a href="#" class="btn btn-outline-warning">Mijoz to'lovi qo'shish</a>
+              </div>
+            </div>
+    
+          </div>
+        </div>
+    
+        <footer>
+          <div class="text-center">© {{ current_year }} Dbroat. Barcha huquqlar himoyalangan.</div>
+        </footer>
+    
+      </main>
+
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script>
+    // sidebar active handling
+    document.querySelectorAll('.nav-item a').forEach(a=>{
+      a.addEventListener('click',e=>{
+        document.querySelectorAll('.nav-item a').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+        // optional: load section via AJAX or navigate
+        e.preventDefault();
+      })
+    })
+
+    // Chart
+    const labels = {{ chart_labels|default:'[]' }};
+    const data = {{ chart_data|default:'[]' }};
+    const ctx = document.getElementById('salesChart');
+    if (ctx && window.Chart){
+      new Chart(ctx,{
+        type:'line',
+        data:{labels:labels,datasets:[{label:'Sotuvlar',data:data,tension:0.35,fill:true,backgroundColor:'rgba(79,70,229,0.08)',borderColor:'#4f46e5',pointRadius:3,pointBackgroundColor:'#4f46e5'}]},
+        options:{plugins:{legend:{display:false}},responsive:true,scales:{y:{beginAtZero:true}},interaction:{intersect:false,mode:'index'}}
+      })
+    }
+  </script>
+</body>
+</html>
+      
